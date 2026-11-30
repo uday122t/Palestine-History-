@@ -10,18 +10,20 @@
 <header><div class="wrap nav"><a class="brand" href="index.html">أثَر | موسوعة فلسطين</a><a class="back" href="index.html#cities">← العودة للمدن</a></div></header>
 <main class="wrap"><section class="hero"><div class="eyebrow" id="region">ملف مدينة فلسطينية</div><h1 id="name">جارٍ تحميل الملف…</h1><p id="intro"></p>
 <div class="city-visual" id="cityVisual"><div class="visual-meta"><strong id="visualCaption">ذاكرة المدينة</strong><a id="imageSource" href="https://commons.wikimedia.org/wiki/Category:Historical_images_of_Palestine" target="_blank" rel="noopener">مصدر الصورة والترخيص ↗</a></div></div></section>
-<nav class="quicknav" aria-label="التنقل داخل الملف"><a href="#overview">نبذة</a><a href="#local-history">محطات المدينة</a><a href="#sections">التاريخ والمجتمع</a><a href="#sources">المصادر</a><a href="history.html">الحروب والحركات</a></nav>
+<nav class="quicknav" aria-label="التنقل داخل الملف"><a href="#overview">نبذة</a><a href="#local-history">محطات المدينة</a><a href="#city-facts">موسوعة المعلومات</a><a href="#sections">التاريخ والمجتمع</a><a href="#sources">المصادر</a><a href="history.html">الحروب والحركات</a></nav>
 <section id="overview" class="grid"></section>
 <section id="local-history"><h2 class="section-title">محطات من تاريخ المدينة</h2><p class="section-sub">أحداث محلية ضمن سياق التاريخ الفلسطيني العام، مع تجنب اختزال تاريخ المدينة في الحرب وحدها.</p><div class="events" id="cityEvents"></div></section>
+<section id="city-facts"><h2 class="section-title">موسوعة المعلومات التاريخية</h2><p class="section-sub">حقائق بحثية مستقلة، مع مرجع لكل معلومة. هذه الدفعة الأولى من مشروع 5000 معلومة.</p><div class="events" id="cityFacts"></div></section>
 <section id="sections"><h2 class="section-title">ملفات المدينة</h2><p class="section-sub">التاريخ والاقتصاد والتراث والحركة الوطنية والتحولات السكانية.</p><div class="grid" id="sectionsGrid"></div></section>
 <section id="sources"><h2 class="section-title">مصادر للقراءة والتحقق</h2><div class="card glass sources" id="sourceList"></div></section>
 <p class="note">ملاحظة توثيقية: الصور والمواد البصرية مأخوذة من أرشيفات مفتوحة، ويجب مراجعة صفحة كل ملف لمعرفة المصور والترخيص وشروط إعادة الاستخدام. المعلومات العامة مدخل موسوعي، أما الأرقام والخسائر والتفاصيل المتنازع عليها فتحتاج إلى إحالة دقيقة ومؤرخة.</p></main>
-<script src="data/cities.js"></script><script src="data/city-media.js"></script><script src="data/city-notes.js"></script>
+<script src="data/cities.js"></script><script src="data/city-media.js"></script><script src="data/city-notes.js"></script><script src="data/city-facts.js"></script>
 <script>
 const id=new URLSearchParams(location.search).get('city');
 const city=(window.ATHAR_CITIES||[]).find(item=>item.id===id);
 const media=(window.ATHAR_MEDIA||{})[city?.name];
 const notes=(window.ATHAR_CITY_NOTES||{})[id]||[];
+const facts=(window.ATHAR_CITY_FACTS||{})[id]||[];
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 if(!city){
  document.getElementById('name').textContent='المدينة غير موجودة';
@@ -45,6 +47,7 @@ if(!city){
  ];
  document.getElementById('overview').innerHTML=summary.map((item,index)=>'<article class="card glass '+(index===0?'full':'')+'"><h2>'+esc(item[0])+'</h2><p>'+esc(item[1])+'</p></article>').join('');
  document.getElementById('cityEvents').innerHTML=notes.length?notes.map(item=>'<article class="event glass"><time>'+esc(item[0])+'</time><p>'+esc(item[1])+'</p></article>').join(''):'<div class="empty">يجري توسيع التسلسل المحلي لهذه المدينة بمراجع إضافية.</div>';
+ document.getElementById('cityFacts').innerHTML=facts.length?facts.map((item,index)=>'<article class="event glass"><time>معلومة '+(index+1)+'</time><h3 style="margin:9px 0 3px;font-size:1rem">'+esc(item[0])+'</h3><p>'+esc(item[1])+'</p><a href="'+esc(item[2])+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:9px;color:var(--green);font-size:.82rem;text-decoration:underline">المصدر ↗</a></article>').join(''):'<div class="empty">سيتم إضافة المعلومات البحثية لهذه المدينة في الدفعات القادمة.</div>';
  const blocks=[['الاقتصاد والصناعة والحرف',city.economy],['التراث والمعالم',city.heritage],['الحركة الوطنية والمقاومة',city.struggle],['التهجير والدمار والتحولات السكانية',city.displacement],['السياق التاريخي العام',city.history]];
  document.getElementById('sectionsGrid').innerHTML=blocks.map((item,index)=>'<article class="card glass '+(index===4?'full':'')+'"><h2>'+esc(item[0])+'</h2><p>'+esc(item[1])+'</p></article>').join('');
  const sources=[...(city.sources||[]),'https://www.un.org/unispal/history/','https://www.palquest.org/en/overallchronology','https://www.ochaopt.org/'];
