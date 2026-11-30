@@ -13,7 +13,7 @@
 <nav class="quicknav" aria-label="التنقل داخل الملف"><a href="#overview">نبذة</a><a href="#local-history">محطات المدينة</a><a href="#city-facts">موسوعة المعلومات</a><a href="#sections">التاريخ والمجتمع</a><a href="#sources">المصادر</a><a href="history.html">الحروب والحركات</a></nav>
 <section id="overview" class="grid"></section>
 <section id="local-history"><h2 class="section-title">محطات من تاريخ المدينة</h2><p class="section-sub">أحداث محلية ضمن سياق التاريخ الفلسطيني العام، مع تجنب اختزال تاريخ المدينة في الحرب وحدها.</p><div class="events" id="cityEvents"></div></section>
-<section id="city-facts"><h2 class="section-title">موسوعة المعلومات التاريخية</h2><p class="section-sub">حقائق بحثية مستقلة، مع مرجع لكل معلومة. هذه الدفعة الأولى من مشروع 5000 معلومة.</p><div class="events" id="cityFacts"></div></section>
+<section id="city-facts"><h2 class="section-title">موسوعة المعلومات التاريخية</h2><p class="section-sub">عدد المعلومات الموثقة في هذا الملف: <strong id="factsCount">0</strong>. كل معلومة لها مرجع قابل للفتح، ويجري التوسع في المحتوى دون تكرار.</p><div class="events" id="cityFacts"></div></section>
 <section id="sections"><h2 class="section-title">ملفات المدينة</h2><p class="section-sub">التاريخ والاقتصاد والتراث والحركة الوطنية والتحولات السكانية.</p><div class="grid" id="sectionsGrid"></div></section>
 <section id="sources"><h2 class="section-title">مصادر للقراءة والتحقق</h2><div class="card glass sources" id="sourceList"></div></section>
 <p class="note">ملاحظة توثيقية: الصور والمواد البصرية مأخوذة من أرشيفات مفتوحة، ويجب مراجعة صفحة كل ملف لمعرفة المصور والترخيص وشروط إعادة الاستخدام. المعلومات العامة مدخل موسوعي، أما الأرقام والخسائر والتفاصيل المتنازع عليها فتحتاج إلى إحالة دقيقة ومؤرخة.</p></main>
@@ -23,7 +23,7 @@ const id=new URLSearchParams(location.search).get('city');
 const city=(window.ATHAR_CITIES||[]).find(item=>item.id===id);
 const media=(window.ATHAR_MEDIA||{})[city?.name];
 const notes=(window.ATHAR_CITY_NOTES||{})[id]||[];
-const facts=(window.ATHAR_CITY_FACTS||{})[id]||[];
+const facts=(window.ATHAR_CITY_FACTS||{})[id]||[];\nif(document.getElementById('factsCount')) document.getElementById('factsCount').textContent=facts.length;
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 if(!city){
  document.getElementById('name').textContent='المدينة غير موجودة';
