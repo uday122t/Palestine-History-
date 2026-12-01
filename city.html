@@ -23,7 +23,8 @@ const id=new URLSearchParams(location.search).get('city');
 const city=(window.ATHAR_CITIES||[]).find(item=>item.id===id);
 const media=(window.ATHAR_MEDIA||{})[city?.name];
 const notes=(window.ATHAR_CITY_NOTES||{})[id]||[];
-const facts=(window.ATHAR_CITY_FACTS||{})[id]||[];\nif(document.getElementById('factsCount')) document.getElementById('factsCount').textContent=facts.length;
+const facts=(window.ATHAR_CITY_FACTS||{})[id]||[];
+if(document.getElementById('factsCount')) document.getElementById('factsCount').textContent=facts.length;
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 if(!city){
  document.getElementById('name').textContent='المدينة غير موجودة';
