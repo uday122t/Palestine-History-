@@ -129,14 +129,30 @@ function renderCities(list){
  cityGrid.innerHTML=list.length?list.map(c=>{
   const count=(facts[ids[c.name]]||[]).length;
   const image=covers[c.name]||'';
-  return '<a class="city glass" href="city.html?city='+ids[c.name]+'"><div class="city-cover">'+(image?'<img src="'+image+'" alt="صورة '+c.name+'" loading="lazy">':'')+'</div><div class="city-body"><div class="city-top"><span class="city-icon">'+c.icon+'</span><span class="tag">'+c.region+'</span></div><h3>'+c.name+'</h3><p>'+c.desc+'</p><div class="city-bottom"><span class="read">افتح الملف التاريخي ←</span><span class="fact-count">'+count+' معلومات موثقة</span></div></div></a>';
+  return '<a class="city glass" href="city.html?city='+ids[c.name]+'"><div class="city-cover">'+(image?'<img src="'+image+'" alt="صورة '+c.name+'" loading="lazy">':'')+'</div><div class="city-body"><div class="city-top"><span class="city-icon">'+c.icon+'</span><span class="tag">'+c.region+'</span></div><h3>'+c.name+'</h3><p>'+c.desc+'</p><div class="city-bottom"><span class="read">افتح الملف التاريخي ←</span><span class="fact-count">'+count+' معلومة</span></div></div></a>';
  }).join(''):'<div class="empty">لا توجد نتائج مطابقة. جرّب كلمة بحث أخرى.</div>';
  document.querySelectorAll('#cityGrid img').forEach(img=>img.addEventListener('error',()=>img.remove()));
 }function renderTimeline(){timelineGrid.innerHTML=eras.map((e,i)=>'<article class="era glass"><small>المحطة '+String(i+1).padStart(2,'0')+' · '+e[1]+'</small><h3>'+e[0]+'</h3><p>'+e[2]+'</p></article>').join('')}
 function renderTerms(){glossaryGrid.innerHTML=terms.map(t=>'<article class="term glass"><b>'+t[0]+'</b><p>'+t[1]+'</p></article>').join('')}
 document.querySelectorAll('#cityFilters .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#cityFilters .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');const r=b.dataset.region;renderCities(r==='الكل'?cities:cities.filter(c=>c.region===r))}));
-function search(){const q=document.getElementById('searchInput').value.trim().toLowerCase();if(!q){renderCities(cities);return}const found=cities.filter(c=>(c.name+c.region+c.desc+c.history).toLowerCase().includes(q));renderCities(found);document.getElementById('cities').scrollIntoView({behavior:'smooth'})}
-document.getElementById('searchBtn').addEventListener('click',search);document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+function search(){
+ const q=document.getElementById('searchInput').value.trim().toLowerCase();
+ if(!q){renderCities(cities);return;}
+ const ids={'القدس':'jerusalem','غزة':'gaza','رفح':'rafah','خان يونس':'khan-younis','نابلس':'nablus','الخليل':'hebron','يافا':'jaffa','حيفا':'haifa','عكا':'acre','بيت لحم':'bethlehem','أريحا':'jericho','رام الله':'ramallah','جنين':'jenin','صفد':'safad','اللد':'lod','الرملة':'ramla','طولكرم':'tulkarm','بئر السبع':'beersheba','صفورية':'saffuriyya','دير ياسين':'deir-yassin','سبسطية':'sebastia'};
+ const facts=window.ATHAR_CITY_FACTS||{};
+ const foundCities=cities.filter(c=>(c.name+' '+c.region+' '+c.desc+' '+c.history+' '+c.economy+' '+c.heritage).toLowerCase().includes(q));
+ const foundFacts=[];
+ cities.forEach(c=>(facts[ids[c.name]]||[]).forEach(f=>{if((f[0]+' '+f[1]).toLowerCase().includes(q))foundFacts.push({city:c,fact:f});}));
+ const foundEras=eras.filter(e=>(e[0]+' '+e[1]+' '+e[2]).toLowerCase().includes(q));
+ const foundTerms=terms.filter(t=>(t[0]+' '+t[1]).toLowerCase().includes(q));
+ const results=[];
+ foundCities.forEach(c=>results.push('<a class="term glass" href="city.html?city='+ids[c.name]+'"><b>مدينة · '+c.name+'</b><p>'+c.desc+'</p><span class="read">افتح ملف المدينة ←</span></a>'));
+ foundFacts.forEach(x=>results.push('<a class="term glass" href="city.html?city='+ids[x.city.name]+'"><b>'+x.fact[0]+' · '+x.city.name+'</b><p>'+x.fact[1]+'</p><span class="read">المصدر والملف ←</span></a>'));
+ foundEras.forEach(e=>results.push('<article class="term glass"><small>محطة زمنية · '+e[1]+'</small><b>'+e[0]+'</b><p>'+e[2]+'</p></article>'));
+ foundTerms.forEach(t=>results.push('<article class="term glass"><small>قاموس فلسطين</small><b>'+t[0]+'</b><p>'+t[1]+'</p></article>'));
+ cityGrid.innerHTML=results.length?results.join(''):'<div class="empty">لا توجد نتائج مطابقة في المدن أو الحقائق أو الخط الزمني أو القاموس.</div>';
+ document.getElementById('cities').scrollIntoView({behavior:'smooth'});
+}document.getElementById('searchBtn').addEventListener('click',search);document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
 document.getElementById('closeModal').addEventListener('click',()=>document.getElementById('modal').classList.remove('open'));document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));
 renderCities(cities);renderTimeline();renderTerms();
