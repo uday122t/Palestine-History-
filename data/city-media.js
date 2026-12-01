@@ -258,3 +258,32 @@ for (const [city, files] of Object.entries(ATHAR_LANDMARKS)) {
  item.type="معلم بارز ومشهد من المدينة";
  item.gallery=photos;
 }
+
+
+// اعتماد ملفات جرى العثور على صفحاتها الفعلية في Wikimedia Commons؛ لا نستبدل صور المدن التي لم يتوفر لها ملف موثّق مناسب.
+const ATHAR_VERIFIED_LANDMARKS = {
+ "نابلس":[["Nablus panorama.jpg","بانوراما نابلس بين جبلي جرزيم وعيبال"],["Beauty of Nablus.jpg","البلدة القديمة في نابلس"]],
+ "الخليل":[["Hebron Citadel and Ibrahimi Mosque.jpg","الحرم الإبراهيمي وحارة القلعة"],["The Old City of Hebron.jpg","البلدة القديمة ومئذنة الحرم الإبراهيمي"]],
+ "يافا":[["Old City (Jaffa) (1).jpg","أزقة يافا القديمة"],["ISR-2013-Aerial-Jaffa-Port of Jaffa.jpg","ميناء يافا وإطلالتها البحرية"]],
+ "حيفا":[["Bahai Garden in Haifa Israel.jpg","حدائق البهائيين وضريح الباب على جبل الكرمل"],["Haifa from the Bahá'í Gardens.jpg","إطلالة بانورامية على حيفا والخليج"]],
+ "بيت لحم":[["General view of the city of Bethlehem and the Church of the Nativity, Bethlehem.jpg","بيت لحم وكنيسة المهد"],["Bethlehem , Nativity church inside.jpg","كنيسة المهد من الداخل"]],
+ "أريحا":[["Jericho - Hisham's Palace mosaic1.jpg","فسيفساء قصر هشام في أريحا"],["Jericho - Hisham's Palace mosaic2.jpg","تفاصيل فسيفساء قصر هشام"]],
+ "رام الله":[["Ramallahskyline.jpg","أفق رام الله ومشهدها العمراني"],["Ramallah city.jpg","مشهد من مدينة رام الله"]],
+ "جنين":[["جنين Jenin.jpg","مشهد حديث لمدينة جنين"]],
+ "صفد":[["Safed old city view.jpg","مشهد من البلدة القديمة في صفد"]],
+ "اللد":[["St. George Church and the great Mosque in Lod.jpg","كنيسة القديس جورج والمسجد الكبير في اللد"],["Church of Saint George, Lod.jpg","كنيسة القديس جورج في اللد"]],
+ "الرملة":[["Tower of Ramla or White Tower.jpg","البرج الأبيض في الرملة"]],
+ "طولكرم":[["Tulkarem Center.JPG","وسط مدينة طولكرم"],["Tulkarm downtown at winter.jpg","مشهد من طولكرم في الشتاء"]],
+ "سبسطية":[["Sebastia-2-016.jpg","الأعمدة والآثار الرومانية في سبسطية"]],
+ "خان يونس":[["Khan Yunis panorama.jpg","بانوراما خان يونس قبل الحرب"],["Khan Yunis beach.jpg","شاطئ خان يونس"]]
+};
+for (const [city,files] of Object.entries(ATHAR_VERIFIED_LANDMARKS)) {
+ const item=window.ATHAR_MEDIA[city]; if(!item) continue;
+ const photos=files.map(([file,caption])=>({
+  image:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file),
+  caption,credit:"Wikimedia Commons",
+  page:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(file.replaceAll(" ","_"))
+ }));
+ item.image=photos[0].image; item.caption=photos[0].caption;
+ item.type="معلم بارز ومشهد من المدينة"; item.gallery=photos;
+}
