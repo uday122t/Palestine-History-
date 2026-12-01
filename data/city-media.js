@@ -66,8 +66,9 @@ window.ATHAR_MEDIA["يافا"].gallery=[
 {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Jaffa%20Palestine.jpg",caption:"يافا الساحلية",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/File:Jaffa_Palestine.jpg"}
 ];
 for(const [name,item] of Object.entries(window.ATHAR_MEDIA)){
+ if(item.file&&!item.image)item.image="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(item.file);
+ if(item.file&&!item.page)item.page="https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(item.file.replaceAll(" ","_"));
  item.album=archiveAlbums[name]||("https://commons.wikimedia.org/w/index.php?search="+encodeURIComponent(name+" Palestine historic photos")+"&title=Special:MediaSearch&type=image");
  item.gallery=item.gallery||[{image:item.image,caption:item.caption,credit:"أرشيف الصورة",page:item.page}];
  if(!item.image&&item.gallery.length)item.image=item.gallery[0].image;
- if(item.file&&!item.page)item.page="https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(item.file.replaceAll(" ","_"));
 }
