@@ -8,7 +8,7 @@
 @media(max-width:360px){.wrap{width:calc(100% - 22px)}.card p{font-size:.91rem}.quicknav a{font-size:.8rem;padding:6px 11px}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="index.html">أثَر | موسوعة فلسطين</a><a class="back" href="index.html#cities">← العودة للمدن</a></div></header>
-<main class="wrap"><section class="hero"><div class="eyebrow" id="region">ملف مدينة فلسطينية</div><h1 id="name">جارٍ تحميل الملف…</h1><p id="intro"></p>
+<main class="wrap"><section class="hero"><div class="eyebrow" id="region">ملف مدينة فلسطينية</div><h1 id="name">ملف المدينة الفلسطينية</h1><p id="intro"></p>
 <div class="city-visual" id="cityVisual"><div class="visual-meta"><strong id="visualCaption">ذاكرة المدينة</strong><a id="imageSource" href="https://commons.wikimedia.org/wiki/Category:Historical_images_of_Palestine" target="_blank" rel="noopener">مصدر الصورة والترخيص ↗</a></div></div></section>
 <nav class="quicknav" aria-label="التنقل داخل الملف"><a href="#overview">نبذة</a><a href="#local-history">محطات المدينة</a><a href="#city-facts">موسوعة المعلومات</a><a href="#sections">التاريخ والمجتمع</a><a href="#sources">المصادر</a><a href="history.html">الحروب والحركات</a></nav>
 <section id="overview" class="grid"></section>
@@ -47,8 +47,8 @@ if(!city){
   ['الاقتصاد والحرف',city.economy]
  ];
  document.getElementById('overview').innerHTML=summary.map((item,index)=>'<article class="card glass '+(index===0?'full':'')+'"><h2>'+esc(item[0])+'</h2><p>'+esc(item[1])+'</p></article>').join('');
- document.getElementById('cityEvents').innerHTML=notes.length?notes.map(item=>'<article class="event glass"><time>'+esc(item[0])+'</time><p>'+esc(item[1])+'</p></article>').join(''):'<div class="empty">يجري توسيع التسلسل المحلي لهذه المدينة بمراجع إضافية.</div>';
- document.getElementById('cityFacts').innerHTML=facts.length?facts.map((item,index)=>'<article class="event glass"><time>معلومة '+(index+1)+'</time><h3 style="margin:9px 0 3px;font-size:1rem">'+esc(item[0])+'</h3><p>'+esc(item[1])+'</p><a href="'+esc(item[2])+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:9px;color:var(--green);font-size:.82rem;text-decoration:underline">المصدر ↗</a></article>').join(''):'<div class="empty">سيتم إضافة المعلومات البحثية لهذه المدينة في الدفعات القادمة.</div>';
+ document.getElementById('cityEvents').innerHTML=notes.length?notes.map(item=>'<article class="event glass"><time>'+esc(item[0])+'</time><p>'+esc(item[1])+'</p></article>').join(''):'<div class="empty">لا تتوفر في قاعدة الموسوعة حالياً محطات زمنية مستقلة موثقة لهذه المدينة.</div>';
+ document.getElementById('cityFacts').innerHTML=facts.length?facts.map((item,index)=>'<article class="event glass"><time>معلومة '+(index+1)+'</time><h3 style="margin:9px 0 3px;font-size:1rem">'+esc(item[0])+'</h3><p>'+esc(item[1])+'</p><a href="'+esc(item[2])+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:9px;color:var(--green);font-size:.82rem;text-decoration:underline">المصدر ↗</a></article>').join(''):'<div class="empty">لا توجد حالياً حقائق مستقلة مرتبطة بهذا الملف في قاعدة البيانات.</div>';
  const blocks=[['الاقتصاد والصناعة والحرف',city.economy],['التراث والمعالم',city.heritage],['الحركة الوطنية والمقاومة',city.struggle],['التهجير والدمار والتحولات السكانية',city.displacement],['السياق التاريخي العام',city.history]];
  document.getElementById('sectionsGrid').innerHTML=blocks.map((item,index)=>'<article class="card glass '+(index===4?'full':'')+'"><h2>'+esc(item[0])+'</h2><p>'+esc(item[1])+'</p></article>').join('');
  const sources=[...(city.sources||[]),'https://www.un.org/unispal/history/','https://www.palquest.org/en/overallchronology','https://www.ochaopt.org/'];
