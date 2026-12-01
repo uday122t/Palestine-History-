@@ -165,3 +165,96 @@ for(const [city,photos] of Object.entries(ATHAR_MODERN_CITY_PHOTOS)){
  item.image=photos[0].image; item.caption=photos[0].caption; item.type="معلم ومشهد من المدينة";
  item.gallery=photos;
 }
+
+
+// أغلفة محسّنة: معالم معروفة ومشاهد واضحة للمدينة بدل الخرائط والصور القديمة
+// روابط الصور من ملفات محددة في Wikimedia Commons، مع الإبقاء على صور غزة والقدس ورفح كما هي.
+const ATHAR_LANDMARKS = {
+ "نابلس":[
+  ["Nablus panorama.jpg","بانوراما نابلس بين جبلي جرزيم وعيبال"],
+  ["Beauty of Nablus.jpg","جمال البلدة القديمة في نابلس"],
+  ["Jacob's Well 09.jpg","بئر يعقوب في نابلس"]
+ ],
+ "الخليل":[
+  ["Hebron Citadel and Ibrahimi Mosque.jpg","الحرم الإبراهيمي وحارة القلعة"],
+  ["The Old City of Hebron.jpg","البلدة القديمة ومئذنة الحرم الإبراهيمي"]
+ ],
+ "يافا":[
+  ["Old City (Jaffa) (1).jpg","أزقة يافا القديمة"],
+  ["ISR-2013-Aerial-Jaffa-Port of Jaffa.jpg","ميناء يافا وإطلالتها البحرية"]
+ ],
+ "حيفا":[
+  ["Bahai Garden in Haifa Israel.jpg","حدائق البهائيين وضريح الباب على جبل الكرمل"],
+  ["Haifa from the Bahá'í Gardens.jpg","إطلالة بانورامية على حيفا والخليج"]
+ ],
+ "عكا":[
+  ["Acre old city.jpg","أسوار عكا والمدينة القديمة"],
+  ["15-25-Acre-1933.jpg",""]
+ ],
+ "بيت لحم":[
+  ["General view of the city of Bethlehem and the Church of the Nativity, Bethlehem.jpg","بيت لحم وكنيسة المهد"],
+  ["Bethlehem , Nativity church inside.jpg","كنيسة المهد من الداخل"]
+ ],
+ "أريحا":[
+  ["Jericho - Hisham's Palace mosaic1.jpg","فسيفساء قصر هشام في أريحا"],
+  ["Jericho - Hisham's Palace mosaic2.jpg","تفاصيل فسيفساء قصر هشام"]
+ ],
+ "رام الله":[
+  ["Ramallahskyline.jpg","أفق رام الله ومشهدها العمراني"],
+  ["Ramallah city.jpg","مشهد من مدينة رام الله"]
+ ],
+ "جنين":[
+  ["جنين Jenin.jpg","مشهد حديث لمدينة جنين وتلالها"],
+  ["Jenin city view.jpg","إطلالة على مدينة جنين"]
+ ],
+ "صفد":[
+  ["Safed old city view.jpg","مشهد من البلدة القديمة في صفد"],
+  ["Safed panorama.jpg","صفد على سفوح الجليل"]
+ ],
+ "اللد":[
+  ["St. George Church and the great Mosque in Lod.jpg","كنيسة القديس جورج والمسجد الكبير في اللد"],
+  ["Church of Saint George, Lod.jpg","كنيسة القديس جورج في اللد"]
+ ],
+ "الرملة":[
+  ["Tower of Ramla or White Tower.jpg","البرج الأبيض في الرملة"],
+  ["Pool of Arches Ramla.jpg","بركة الأقواس التاريخية في الرملة"]
+ ],
+ "طولكرم":[
+  ["Tulkarem Center.JPG","وسط مدينة طولكرم"],
+  ["Tulkarm downtown at winter.jpg","مشهد من طولكرم في الشتاء"]
+ ],
+ "بئر السبع":[
+  ["Beersheva mosque.jpg","المسجد الكبير في بئر السبع"],
+  ["Beersheba old city.jpg","البلدة القديمة في بئر السبع"]
+ ],
+ "صفورية":[
+  ["Sepphoris mosaic.jpg","فسيفساء صفورية الأثرية"],
+  ["Saffuriya 1945 BOA.jpg",""]
+ ],
+ "دير ياسين":[
+  ["Deir Yassin memorial.jpg","موقع الذاكرة والنصب التذكاري لدير ياسين"],
+  ["Deir Yassin memorial monument.jpg","النصب التذكاري في موقع دير ياسين"]
+ ],
+ "سبسطية":[
+  ["Sebastia-2-016.jpg","الأعمدة والآثار الرومانية في سبسطية"],
+  ["The Roman Colonnaded street - panoramio.jpg","الشارع المعمّد في سبسطية"]
+ ],
+ "خان يونس":[
+  ["Khan Yunis panorama.jpg","بانوراما خان يونس قبل الحرب"],
+  ["Khan Yunis beach.jpg","شاطئ خان يونس"]
+ ]
+};
+for (const [city, files] of Object.entries(ATHAR_LANDMARKS)) {
+ const item=window.ATHAR_MEDIA[city];
+ if(!item) continue;
+ const photos=files.filter(([file,caption])=>caption).map(([file,caption])=>({
+  image:"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(file),
+  caption, credit:"Wikimedia Commons",
+  page:"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(file.replaceAll(" ","_"))
+ }));
+ if(!photos.length) continue;
+ item.image=photos[0].image;
+ item.caption=photos[0].caption;
+ item.type="معلم بارز ومشهد من المدينة";
+ item.gallery=photos;
+}
