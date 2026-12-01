@@ -86,3 +86,82 @@ for(const [name,photo] of Object.entries(extraCityPhotos)){
  item.image=photo.image;item.caption=photo.caption;item.type="صورة للمدينة";
  item.gallery=[photo,...(item.gallery||[])];
 }
+
+
+// تحديث أغلفة المدن: معالم واضحة ومشاهد معاصرة/سياحية بدل الخرائط والصور الأرشيفية
+const ATHAR_MODERN_CITY_PHOTOS={
+"نابلس":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Nablus%20panorama-cropped%20enhanced.jpg",caption:"نابلس بين جبلي عيبال وجرزيم",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Nablus"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Beauty%20of%20Nablus.jpg",caption:"جمال البلدة القديمة في نابلس",credit:"Wikimedia Commons · Wiki Loves Monuments",page:"https://commons.wikimedia.org/wiki/Category:Old_City_of_Nablus"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Jacob%E2%80%99s%20Well%2009.jpg",caption:"كنيسة بئر يعقوب",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Cultural_heritage_monuments_in_Palestine"}
+],
+"الخليل":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Ibrahimi%20Mosque1.jpg",caption:"الحرم الإبراهيمي الشريف",credit:"Wikimedia Commons · Wiki Loves Monuments",page:"https://commons.wikimedia.org/wiki/Category:Hebron"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Hebron%20from%20the%20roof%20of%20houses.jpg",caption:"مشهد بانورامي لمدينة الخليل",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Hebron"}
+],
+"يافا":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Jaffa%20streets.jpg",caption:"أزقة يافا وعمارتها الساحلية",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Jaffa"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Jaffa%20Palestine.jpg",caption:"يافا وإطلالتها على البحر",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Jaffa"}
+],
+"حيفا":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Bahai%20Gardens%20Haifa.jpg",caption:"حدائق البهائيين على سفح جبل الكرمل",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Bah%C3%A1%CA%BC%C3%AD_Gardens,_Haifa"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Haifa%20view.jpg",caption:"إطلالة على حيفا وخليجها",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Haifa"}
+],
+"عكا":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Acre%20old%20city.jpg",caption:"أسوار عكا والمدينة القديمة",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Old_City_of_Acre"},
+ {image:"https://www.palestineremembered.com/Acre/Acre/Picture3508.jpg",caption:"ميناء عكا والواجهة البحرية",credit:"Palestine Remembered",page:"https://www.palestineremembered.com/Acre/Acre/index.html"}
+],
+"بيت لحم":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/General%20view%20of%20the%20city%20of%20Bethlehem%20and%20the%20Church%20of%20the%20Nativity%2C%20Bethlehem.jpg",caption:"بيت لحم وكنيسة المهد في مشهد واحد",credit:"Wikimedia Commons · Wiki Loves Monuments",page:"https://commons.wikimedia.org/wiki/Category:Bethlehem"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Bethlehem%20%2C%20Nativity%20church%20inside.jpg",caption:"من داخل كنيسة المهد",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Bethlehem"}
+],
+"أريحا":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Jericho3.jpg",caption:"مشهد من أريحا وواحتها",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Jericho"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Partial%20view%20of%20Jericho%20from%20ruins.jpg",caption:"أريحا من محيط مواقعها الأثرية",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Landscapes_of_Palestine"}
+],
+"رام الله":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Rawabi%20city%20Palestine.jpg",caption:"مشهد عمراني حديث من محيط رام الله",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Ramallah"},
+ {image:"https://data.arab48.com/data/news/2021/01/23/20210123040250.jpg",caption:"بانوراما مدينة رام الله",credit:"عرب 48",page:"https://www.arab48.com/"}
+],
+"جنين":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Jenin%20city%20view.jpg",caption:"مشهد لمدينة جنين وتلالها",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Jenin"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Burqin%20Church.jpg",caption:"كنيسة برقين التاريخية في محافظة جنين",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Jenin"}
+],
+"صفد":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Safed%20panorama.jpg",caption:"صفد على سفوح الجليل",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Safed"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Safed%20old%20city.jpg",caption:"حارات صفد القديمة",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Safed"}
+],
+"اللد":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Great%20Mosque%20of%20Lod.jpg",caption:"المسجد الكبير في اللد ومئذنته",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Lod"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/St.%20George%27s%20Church%20Lod.jpg",caption:"كنيسة القديس جورج في اللد",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Lod"}
+],
+"الرملة":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/White%20Tower%20of%20Ramla.jpg",caption:"البرج الأبيض في الرملة",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Ramla"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Pool%20of%20Arches%20Ramla.jpg",caption:"بركة الأقواس في الرملة",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Ramla"}
+],
+"طولكرم":[
+ {image:"https://upload.wikimedia.org/wikipedia/commons/c/cb/Tulkarm_downtown_at_winter.jpg",caption:"وسط مدينة طولكرم في الشتاء",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/File:Tulkarm_downtown_at_winter.jpg"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Tulkarm%20city.jpg",caption:"مشهد من مدينة طولكرم",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Tulkarm"}
+],
+"بئر السبع":[
+ {image:"https://data.arab48.com/data/news/2017/12/25/bodyImages/images/20171225062514.jpg",caption:"معالم بئر السبع القديمة في مركز المدينة",credit:"عرب 48",page:"https://www.arab48.com/"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Beersheba%20old%20city.jpg",caption:"البلدة القديمة في بئر السبع",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Beersheba"}
+],
+"صفورية":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Sepphoris%20mosaic.jpg",caption:"فسيفساء صفورية الأثرية",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Sepphoris"},
+ {image:"https://www.palquest.org/sites/default/files/media/IPS_ARC_ATR_17_42.jpg",caption:"مشهد من أراضي صفورية وبيادرها",credit:"PalQuest",page:"https://www.palquest.org/en/place/17130/saffuriyya"}
+],
+"سبسطية":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Sebastia%20archaeological%20site.jpg",caption:"الأعمدة الرومانية في موقع سبسطية الأثري",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Sebastia"},
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Sebastia%20theatre.jpg",caption:"المسرح الأثري في سبسطية",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/Category:Sebastia"}
+],
+"خان يونس":[
+ {image:"https://commons.wikimedia.org/wiki/Special:FilePath/Khan%20Yunis%20panorama.jpg",caption:"بانوراما مدينة خان يونس",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/w/index.php?search=Khan+Yunis+Palestine&title=Special:MediaSearch&type=image"},
+ {image:"https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/28-11-2023-UNRWA-Gaza-Khan-Younis.jpg/image1024x768.jpg",caption:"صورة من ذاكرة مخيم خان يونس",credit:"UNRWA / UN News",page:"https://news.un.org/en/story/2023/11/1144092"}
+]
+};
+for(const [city,photos] of Object.entries(ATHAR_MODERN_CITY_PHOTOS)){
+ const item=window.ATHAR_MEDIA[city]; if(!item) continue;
+ item.image=photos[0].image; item.caption=photos[0].caption; item.type="معلم ومشهد من المدينة";
+ item.gallery=photos;
+}
