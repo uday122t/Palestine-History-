@@ -72,3 +72,17 @@ for(const [name,item] of Object.entries(window.ATHAR_MEDIA)){
  item.gallery=item.gallery||[{image:item.image,caption:item.caption,credit:"أرشيف الصورة",page:item.page}];
  if(!item.image&&item.gallery.length)item.image=item.gallery[0].image;
 }
+
+const extraCityPhotos={
+"عكا":{image:"https://www.palestineremembered.com/Acre/Acre/Picture3508.jpg",caption:"ميناء عكا التاريخي وأسوارها",credit:"Palestine Remembered",page:"https://www.palestineremembered.com/Acre/Acre/index.html"},
+"رام الله":{image:"https://data.arab48.com/data/news/2021/01/23/20210123040250.jpg",caption:"مشهد بانورامي لمدينة رام الله",credit:"عرب 48",page:"https://www.arab48.com/"},
+"بئر السبع":{image:"https://data.arab48.com/data/news/2017/12/25/bodyImages/images/20171225062514.jpg",caption:"المسجد الكبير ومبنى السرايا في بئر السبع · صورة تاريخية",credit:"عرب 48",page:"https://www.arab48.com/"},
+"صفورية":{image:"https://www.palquest.org/sites/default/files/media/IPS_ARC_ATR_17_42.jpg",caption:"بيادر القمح وأطراف قرية صفورية قبل النكبة",credit:"PalQuest",page:"https://www.palquest.org/en/place/17130/saffuriyya"},
+"طولكرم":{image:"https://upload.wikimedia.org/wikipedia/commons/c/cb/Tulkarm_downtown_at_winter.jpg",caption:"وسط مدينة طولكرم في الشتاء",credit:"Wikimedia Commons",page:"https://commons.wikimedia.org/wiki/File:Tulkarm_downtown_at_winter.jpg"},
+"خان يونس":{image:"https://global.unitednations.entermediadb.net/assets/mediadb/services/module/asset/downloads/preset/Collections/Embargoed/28-11-2023-UNRWA-Gaza-Khan-Younis.jpg/image1024x768.jpg",caption:"أطفال في مخيم خان يونس بعد إنشاء المساكن الإسمنتية · 1955",credit:"UNRWA / UN News",page:"https://news.un.org/en/story/2023/11/1144092"}
+};
+for(const [name,photo] of Object.entries(extraCityPhotos)){
+ const item=window.ATHAR_MEDIA[name];if(!item)continue;
+ item.image=photo.image;item.caption=photo.caption;item.type="صورة للمدينة";
+ item.gallery=[photo,...(item.gallery||[])];
+}
